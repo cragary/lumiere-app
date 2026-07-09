@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#FAF6F0" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Lumière — compagnon calme de lecture biblique, hors-ligne par défaut." />
+
+    <!-- iOS PWA (Add to Home Screen) -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Lumière" />
+    <link rel="apple-touch-icon" href="/lumiere-app/apple-touch-icon.png" />
+
+    <link rel="icon" type="image/svg+xml" href="/lumiere-app/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Pre-paint mood so night users never flash cream. Mirror of
+         src/view/lib/mood.ts (canonical) + the lumiere.ambiance key —
+         keep the three boundaries in sync if they ever change. -->
+    <script>
+      (function () {
+        var a = null;
+        try { a = localStorage.getItem('lumiere.ambiance'); } catch (e) {}
+        var h = new Date().getHours();
+        var m = h >= 5 && h < 17 ? 'matin' : h >= 17 && h < 21 ? 'soir' : 'nuit';
+        if (a === 'nuit') m = 'nuit';
+        else if (a === 'claire' && m === 'nuit') m = 'soir';
+        document.documentElement.setAttribute('data-mood', m);
+      })();
+    </script>
+
+    <!--
+      Fonts. Pinned weights per CLAUDE.md §8.3 (display face per DECISIONS.md D15):
+        Source Serif 4 — 500/600/700 + italic, variable optical-size axis (display face).
+        Geist          — 400/500/600/700 (UI).
+        Geist Mono     — 400/500/600 (tabular numerals).
+      font-display: swap so the page renders immediately on system fallback
+      and upgrades when fonts arrive. Workbox runtime-caches fonts so the
+      second launch is offline-fast.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500;1,8..60,600;1,8..60,700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"
+    />
+
+    <title>Lumière</title>
+    <script type="module" crossorigin src="/lumiere-app/assets/index-DC7F3qzA.js"></script>
+    <link rel="stylesheet" crossorigin href="/lumiere-app/assets/index-DyLwhmL3.css">
+  <link rel="manifest" href="/lumiere-app/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/lumiere-app/registerSW.js"></script></head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

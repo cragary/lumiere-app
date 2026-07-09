@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/lumiere-app/sw.js', { scope: '/lumiere-app/' })})}

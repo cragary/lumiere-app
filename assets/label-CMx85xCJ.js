@@ -1,0 +1,2 @@
+import{r as s,j as t,b as o}from"./index-DC7F3qzA.js";const l=s.forwardRef(function({className:a,inset:r=!1,emphasis:e=!1,...i},c){return t.jsx("div",{ref:c,className:o("rounded-card p-4",r?"bg-paper-alt":"bg-paper",e?"shadow-[inset_0_0_0_1px_var(--color-hair-strong)]":"shadow-[inset_0_0_0_1px_var(--color-hair)]",a),...i})}),d=s.forwardRef(function({className:a,...r},e){return t.jsx("span",{ref:e,className:o("text-micro font-bold uppercase tracking-[0.22em] text-mute",a),...r})});export{l as H,d as L};
+//# sourceMappingURL=label-CMx85xCJ.js.map
